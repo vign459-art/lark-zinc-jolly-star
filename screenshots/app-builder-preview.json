@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Suren Barber — booking & contact",
+      "hasCanvas": false,
+      "bodyTextLen": 329,
+      "bodyTextHash": "201c9f21ed53dfa3c68e80b772bf4251bf5b01c9823812e41f465507ac46e8bd",
+      "bodyTextPrefix": "YEREVAN · ARMENIA SB BARBERING · PERSONAL STYLE Suren Barber You",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Suren Barber — booking & contact",
+      "hasCanvas": false,
+      "bodyTextLen": 329,
+      "bodyTextHash": "201c9f21ed53dfa3c68e80b772bf4251bf5b01c9823812e41f465507ac46e8bd",
+      "bodyTextPrefix": "YEREVAN · ARMENIA SB BARBERING · PERSONAL STYLE Suren Barber You",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

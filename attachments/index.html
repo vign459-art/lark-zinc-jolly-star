@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Suren Barber — online booking, videos and location in Yerevan.">
+  <title>Сурен Барбер — запись и контакты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11110f;
+      --panel: #1a1a17;
+      --panel-hover: #22221e;
+      --text: #f4f0e8;
+      --muted: #aaa69b;
+      --line: rgba(238, 225, 199, .13);
+      --gold: #c9a96e;
+      --gold-light: #e0c28a;
+      --ink: #17140e;
+      --display: "Manrope", sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 18px 34px;
+      color: var(--text);
+      font-family: var(--body);
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(201,169,110,.17), transparent 42%),
+        radial-gradient(ellipse at 100% 55%, rgba(201,169,110,.055), transparent 34%),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .page { width: min(100%, 470px); margin: 0 auto; }
+    .topline {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 34px; color: var(--muted); font-size: 11px;
+      font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .topline::before, .topline::after {
+      content: ""; height: 1px; flex: 1; background: var(--line);
+    }
+    .topline span { padding: 0 13px; }
+    .hero { text-align: center; margin-bottom: 34px; }
+    .monogram {
+      width: 82px; height: 82px; margin: 0 auto 20px;
+      display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid rgba(201,169,110,.65);
+      color: var(--gold-light); font: 800 25px var(--display);
+      letter-spacing: -.06em;
+      background: linear-gradient(145deg, #29251d, #171612 70%);
+      box-shadow: 0 0 0 7px rgba(201,169,110,.045), 0 14px 42px rgba(0,0,0,.28);
+    }
+    .eyebrow {
+      margin: 0 0 9px; color: var(--gold); font-size: 10px;
+      font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0; font: 800 clamp(30px, 8vw, 39px)/1.1 var(--display);
+      letter-spacing: -.055em;
+    }
+    .subtitle { margin: 11px 0 0; color: var(--muted); font-size: 14px; }
+    .ornament {
+      display: flex; align-items: center; gap: 12px;
+      width: 116px; margin: 22px auto 0; color: var(--gold);
+    }
+    .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: var(--gold); opacity: .55; }
+    .ornament span { font-size: 10px; }
+    .section-label {
+      display: flex; align-items: center; gap: 12px;
+      margin: 0 0 13px; color: var(--muted); font-size: 10px;
+      font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .section-label::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .links { display: grid; gap: 10px; margin-bottom: 31px; }
+    .link {
+      min-height: 76px; display: flex; align-items: center; gap: 15px;
+      padding: 14px 17px; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(115deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+      text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .link:hover { transform: translateY(-2px); border-color: rgba(201,169,110,.55); background: var(--panel-hover); }
+    .link:focus-visible, .map-button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .link.primary {
+      color: var(--ink); border-color: var(--gold);
+      background: linear-gradient(110deg, #e0c28a, #b99153);
+      box-shadow: 0 9px 26px rgba(185,145,83,.15);
+    }
+    .link.primary:hover { background: linear-gradient(110deg, #ead09e, #c49c60); }
+    .link-icon {
+      width: 43px; height: 43px; flex: none; display: grid; place-items: center;
+      border-radius: 12px; color: var(--gold-light);
+      background: rgba(201,169,110,.1);
+    }
+    .primary .link-icon { color: var(--ink); background: rgba(23,20,14,.1); }
+    .link-icon svg { width: 21px; height: 21px; }
+    .link-copy { min-width: 0; flex: 1; }
+    .link-copy strong { display: block; font: 700 15px var(--display); letter-spacing: -.02em; }
+    .link-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .primary .link-copy small { color: rgba(23,20,14,.72); }
+    .out { width: 18px; height: 18px; opacity: .62; flex: none; }
+    .location-card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 19px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      box-shadow: 0 18px 50px rgba(0,0,0,.18);
+    }
+    .location-head { padding: 19px 19px 16px; }
+    .location-title { margin: 0; font: 800 20px var(--display); letter-spacing: -.04em; }
+    .address {
+      display: flex; align-items: center; gap: 8px; margin: 7px 0 0;
+      color: var(--muted); font-size: 13px;
+    }
+    .address svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
+    .map-wrap { height: 255px; background: #24231f; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .map-wrap iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.72) contrast(1.02); }
+    .location-foot { padding: 14px 16px 16px; }
+    .map-button {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 49px; padding: 12px 16px; border-radius: 12px;
+      background: var(--gold); color: var(--ink); text-decoration: none;
+      font-size: 13px; font-weight: 700; transition: background .2s ease, transform .2s ease;
+    }
+    .map-button:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .map-button svg { width: 17px; height: 17px; }
+    footer { margin-top: 28px; color: #777368; text-align: center; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    @media (max-width: 380px) {
+      body { padding: 30px 14px 26px; }
+      .map-wrap { height: 225px; }
+      .link { min-height: 70px; padding: 12px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span data-ru="Yerevan · Armenia" data-en="Yerevan · Armenia">Yerevan · Armenia</span></div>
+
+    <header class="hero">
+      <div class="monogram" aria-hidden="true">СБ</div>
+      <p class="eyebrow" data-ru="Мужская стрижка · Стиль" data-en="Barbering · Personal style">Мужская стрижка · Стиль</p>
+      <h1 data-ru="Сурен Барбер" data-en="Suren Barber">Сурен Барбер</h1>
+      <p class="subtitle" data-ru="Твой стиль начинается здесь" data-en="Your style starts here">Твой стиль начинается здесь</p>
+      <div class="ornament" aria-hidden="true"><span>✦</span></div>
+    </header>
+
+    <section aria-labelledby="links-heading">
+      <h2 class="section-label" id="links-heading" data-ru="Связаться и посмотреть" data-en="Connect & follow">Связаться и посмотреть</h2>
+      <nav class="links" aria-label="Social links">
+        <a class="link primary" href="https://dikidi.ru/1909337" target="_blank" rel="noopener">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          </span>
+          <span class="link-copy"><strong data-ru="Онлайн-запись" data-en="Book an appointment">Онлайн-запись</strong><small data-ru="Выбрать дату и удобное время" data-en="Choose your date and time">Выбрать дату и удобное время</small></span>
+          <svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://www.tiktok.com/@suurr_barber?_r=1&amp;_t=ZS-9BqHe2sJg9q" target="_blank" rel="noopener">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a4.2 4.2 0 1 1-4-4.2"/><path d="M14 3c.5 3.1 2.2 4.8 5 5"/></svg>
+          </span>
+          <span class="link-copy"><strong>TikTok</strong><small data-ru="Видео, работы и процесс" data-en="Videos, cuts and behind the scenes">Видео, работы и процесс</small></span>
+          <svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="link" href="https://www.instagram.com/mxllnote?lqvp=MXAyd3Jwa3ZkNnhyYw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+          </span>
+          <span class="link-copy"><strong>Instagram</strong><small data-ru="Фото, результаты и новости" data-en="Photos, fresh cuts and updates">Фото, результаты и новости</small></span>
+          <svg class="out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </nav>
+    </section>
+
+    <section aria-labelledby="location-title">
+      <h2 class="section-label" data-ru="Ждём тебя" data-en="Come visit">Ждём тебя</h2>
+      <div class="location-card">
+        <div class="location-head">
+          <h3 class="location-title" id="location-title" data-ru="Где нас найти" data-en="Find us here">Где нас найти</h3>
+          <p class="address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>EGDA salon · <span data-ru="Ереван, Аргишти 7/4" data-en="7/4 Argishti St, Yerevan">Ереван, Аргишти 7/4</span></span>
+          </p>
+        </div>
+        <div class="map-wrap">
+          <iframe title="EGDA salon — Yerevan, Argishti 7/4"
+            src="https://www.google.com/maps?q=EGDA%20salon%2C%20Argishti%207%2F4%2C%20Yerevan%2C%20Armenia&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="location-foot">
+          <a class="map-button" href="https://www.google.com/maps/search/?api=1&amp;query=EGDA%20salon%2C%20Argishti%207%2F4%2C%20Yerevan%2C%20Armenia" target="_blank" rel="noopener">
+            <span data-ru="Построить маршрут" data-en="Get directions">Построить маршрут</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer data-ru="До встречи в кресле" data-en="See you in the chair">До встречи в кресле</footer>
+  </main>
+
+  <script>
+    (() => {
+      const langs = [...(navigator.languages || []), navigator.language || ""];
+      const isRussian = langs.some(lang => lang.toLowerCase().startsWith("ru"));
+      const language = isRussian ? "ru" : "en";
+      document.documentElement.lang = language;
+      document.title = isRussian ? "Сурен Барбер — запись и контакты" : "Suren Barber — booking & contact";
+      document.querySelectorAll("[data-ru][data-en]").forEach(node => {
+        node.textContent = node.dataset[language];
+      });
+      const monogram = document.querySelector(".monogram");
+      if (monogram && !isRussian) monogram.textContent = "SB";
+    })();
+  </script>
+</body>
+</html>
